@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriAccess AI | Student Nutrition & Food Access</title>
+  <meta name="description" content="A research prototype exploring student nutrition, food affordability, food access, and AI-assisted nutrition support." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#home" class="logo"><span class="logo-icon">N</span> NutriAccess <span class="ai">AI</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#planner">Meal Planner</a>
+    <a href="#database">Food Database</a>
+    <a href="#advisor">Nutrition AI</a>
+    <a href="#survey">Student Survey</a>
+    <a href="#dashboard">Research Dashboard</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">STUDENT NUTRITION • FOOD ACCESS • RESEARCH</span>
+      <h1>Healthy Food Should Be <span>Affordable for Everyone.</span></h1>
+      <p>
+        NutriAccess AI explores how nutrition guidance, food affordability,
+        and student-reported challenges can support healthier and more accessible food choices.
+      </p>
+      <div class="hero-buttons">
+        <a href="#survey" class="btn btn-primary">Share Your Experience</a>
+        <a href="#planner" class="btn btn-outline">Explore Meal Planner</a>
+      </div>
+      <p class="small-note">Independent research prototype. Not a clinical nutrition or diagnostic service.</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-circle">🥗</div>
+      <div class="floating-card card-one">🥚 Affordable Protein</div>
+      <div class="floating-card card-two">💚 Better Food Access</div>
+      <div class="floating-card card-three">📊 Student Research</div>
+    </div>
+  </section>
+
+  <section class="intro-cards">
+    <article class="feature-card">
+      <div class="feature-icon">🍎</div>
+      <h3>Nutrition Support</h3>
+      <p>Explore food choices, nutrients, balanced meals, and practical nutrition information.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Food Affordability</h3>
+      <p>Understand budget barriers and explore lower-cost food combinations.</p>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🎓</div>
+      <h3>Student Research</h3>
+      <p>Collect voluntary student feedback to understand food access challenges and improve the prototype.</p>
+    </article>
+  </section>
+
+  <section id="planner" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">PRACTICAL NUTRITION</span>
+      <h2>Budget Meal Planner</h2>
+      <p>Explore illustrative meal ideas using a daily food budget.</p>
+    </div>
+    <div class="planner-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="dailyBudget">Daily food budget (PKR)</label>
+          <input type="number" id="dailyBudget" min="100" max="10000" value="500" />
+        </div>
+        <div class="field">
+          <label for="mealPreference">Food preference</label>
+          <select id="mealPreference">
+            <option value="any">Any preference</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="highprotein">Higher protein</option>
+            <option value="simple">Simple student meals</option>
+          </select>
+        </div>
+      </div>
+      <button id="generateMeals" class="btn btn-primary">Generate Meal Ideas</button>
+      <div id="mealResults" class="meal-results">
+        <p class="muted">Your suggested meal ideas will appear here.</p>
+      </div>
+      <p class="disclaimer">Meal prices are illustrative demo estimates, not verified current market prices. Portions and nutritional adequacy may vary.</p>
+    </div>
+  </section>
+
+  <section id="database" class="section section-soft">
+    <div class="section-heading">
+      <span class="eyebrow">FOOD INFORMATION</span>
+      <h2>Food Database & Comparison</h2>
+      <p>Explore commonly consumed foods and compare approximate nutrition information.</p>
+    </div>
+    <div class="database-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="foodSearch">Search foods</label>
+          <input type="search" id="foodSearch" placeholder="Search eggs, daal, banana..." />
+        </div>
+        <div class="field">
+          <label for="foodFilter">Filter foods</label>
+          <select id="foodFilter">
+            <option value="all">All foods</option>
+            <option value="protein">Higher protein</option>
+            <option value="fiber">Higher fiber</option>
+            <option value="lowcal">Lower calories</option>
+            <option value="lowcost">Lower demo cost</option>
+            <option value="fruit">Fruits</option>
+            <option value="vegetable">Vegetables</option>
+            <option value="dairy">Dairy</option>
+            <option value="grain">Grains</option>
+            <option value="legume">Legumes</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Food</th>
+              <th>Serving</th>
+              <th>Demo Cost (PKR)</th>
+              <th>Calories</th>
+              <th>Protein (g)</th>
+              <th>Fiber (g)</th>
+            </tr>
+          </thead>
+          <tbody id="foodTable">
+            <tr><td colspan="6">Loading food database...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="foodCount" class="muted"></p>
+      <p class="disclaimer">Nutrition estimates are approximate generic serving values. Prices are sample values and not current verified local market data.</p>
+    </div>
+  </section>
+
+  <section id="advisor" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">NUTRITION SUPPORT</span>
+      <h2>Ask NutriAccess AI</h2>
+      <p>Ask about affordable foods, nutrients, meal ideas, and food access.</p>
+    </div>
+    <div class="chat-card">
+      <div class="chat-label"><span class="status-dot"></span> Nutrition Assistant <span class="demo-badge">Prototype Demo</span></div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="message bot-message">
+          Hi! I can help with affordable food ideas, nutrients, balanced meals, student food access, and food safety. What would you like to explore?
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <button class="prompt-chip" data-question="What are affordable high protein foods in Pakistan?">Affordable protein</button>
+        <button class="prompt-chip" data-question="How can I eat healthy on a low student budget?">Healthy on a budget</button>
+        <button class="prompt-chip" data-question="Which foods contain iron?">Iron-rich foods</button>
+        <button class="prompt-chip" data-question="How can I improve my fiber intake?">Fiber-rich foods</button>
+        <button class="prompt-chip" data-question="Can mango support a healthy immune system?">Mango & nutrition</button>
+        <button class="prompt-chip" data-question="What is a balanced student meal?">Balanced meal</button>
+        <button class="prompt-chip" data-question="How can students manage food insecurity?">Food insecurity</button>
+      </div>
+      <form id="chatForm" class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask a nutrition or food access question..." autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+      <p class="disclaimer">This is a rule-based demo assistant, not a live AI model or medical professional. Its answers are educational and may be incomplete.</p>
+    </div>
+  </section>
+
+  <section id="survey" class="section section-soft">
+    <div class="section-heading">
+      <span class="eyebrow">STUDENT VOICES • RESEARCH</span>
+      <h2>Student Food Access & Wellbeing Survey</h2>
+      <p>Help us understand the real challenges students face in accessing affordable and nutritious food.</p>
+    </div>
+
+    <div class="survey-layout">
+      <div class="survey-info">
+        <h3>Why this survey?</h3>
+        <p>Student experiences can help identify barriers and guide future improvements to nutrition support tools.</p>
+        <div class="info-point"><span>✓</span> Food affordability and budget challenges</div>
+        <div class="info-point"><span>✓</span> Healthy food availability</div>
+        <div class="info-point"><span>✓</span> Meal skipping and eating patterns</div>
+        <div class="info-point"><span>✓</span> Self-reported food-related wellbeing concerns</div>
+        <div class="info-point"><span>✓</span> Student suggestions for better support</div>
+        <div class="privacy-box">
+          <strong>Privacy & participation</strong>
+          <p>Participation is voluntary. Do not enter your name, student ID, phone number, or other identifying information. This prototype saves responses only in this browser. It is not a secure online research database.</p>
+        </div>
+      </div>
+
+      <form id="surveyForm" class="survey-form">
+        <h3>Tell us about your experience</h3>
+
+        <div class="field">
+          <label for="ageRange">Age range</label>
+          <select id="ageRange" required>
+            <option value="">Select age range</option>
+            <option>Under 18</option>
+            <option>18–20</option>
+            <option>21–23</option>
+            <option>24–26</option>
+            <option>27 or older</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="studentType">Student / institution type</label>
+          <select id="studentType" required>
+            <option value="">Select</option>
+            <option>University student</option>
+            <option>College student</option>
+            <option>Other student</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="livingStatus">Living arrangement</label>
+          <select id="livingStatus" required>
+            <option value="">Select</option>
+            <option>Living with family</option>
+            <option>University hostel</option>
+            <option>Private hostel / shared accommodation</option>
+            <option>Living independently</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="budgetRange">Approximate daily food budget</label>
+          <select id="budgetRange" required>
+            <option value="">Select budget range</option>
+            <option>Under PKR 250</option>
+            <option>PKR 250–400</option>
+            <option>PKR 401–600</option>
+            <option>PKR 601–900</option>
+            <option>Above PKR 900</option>
+            <option>Not sure / varies</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="budgetSufficient">Does your food budget usually meet your needs?</label>
+          <select id="budgetSufficient" required>
+            <option value="">Select</option>
+            <option>Always</option>
+            <option>Usually</option>
+            <option>Sometimes</option>
+            <option>Rarely</option>
+            <option>Never</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="healthyAvailability">How easy is it to find affordable healthy food near you?</label>
+          <select id="healthyAvailability" required>
+            <option value="">Select</option>
+            <option>Very easy</option>
+            <option>Easy</option>
+            <option>Neither easy nor difficult</option>
+            <option>Difficult</option>
+            <option>Very difficult</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mealSkipping">How often do you skip meals because of cost or lack of food?</label>
+          <select id="mealSkipping" required>
+            <option value="">Select</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+            <option>Very often</option>
+            <option>Prefer not to answer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="foodBarriers">What makes healthy food difficult to access? (Select all that apply)</label>
+          <select id="foodBarriers" multiple size="7">
+            <option>High prices</option>
+            <option>Limited nearby availability</option>
+            <option>Limited cooking facilities</option>
+            <option>Lack of time / busy schedule</option>
+            <option>Limited food choices in hostel / cafeteria</option>
+            <option>Transportation difficulties</option>
+            <option>Dietary preferences or restrictions</option>
+            <option>Family or financial responsibilities</option>
+            <option>No major barriers</option>
+            <option>Other</option>
+          </select>
+          <span class="field-hint">Hold Ctrl (Windows) or Command (Mac) to select multiple.</span>
+        </div>
+
+        <div class="field">
+          <label for="foodGroups">Which foods are difficult for you to afford regularly? (Select all that apply)</label>
+          <select id="foodGroups" multiple size="7">
+            <option>Fruits</option>
+            <option>Vegetables</option>
+            <option>Milk and dairy</option>
+            <option>Eggs</option>
+            <option>Meat or fish</option>
+            <option>Legumes / daal / beans</option>
+            <option>Nuts and seeds</option>
+            <option>Whole grains</option>
+            <option>None of these</option>
+          </select>
+          <span class="field-hint">Select any foods you find difficult to afford.</span>
+        </div>
+
+        <div class="field">
+          <label for="wellbeing">How often do food budget or eating difficulties affect your energy or general wellbeing?</label>
+          <select id="wellbeing" required>
+            <option value="">Select</option>
+            <option>Never</option>
+            <option>Rarely</option>
+            <option>Sometimes</option>
+            <option>Often</option>
+            <option>Very often</option>
+            <option>Not sure / prefer not to answer</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="foodConcern">Optional: What food or nutrition challenge would you like support with?</label>
+          <textarea id="foodConcern" rows="3" maxlength="500" placeholder="Please do not include personal medical details or identifying information."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="featureRequest">What feature would make NutriAccess AI more useful for students?</label>
+          <textarea id="featureRequest" rows="3" maxlength="500" placeholder="Affordable meal suggestions, local food availability, nutrient information..."></textarea>
+        </div>
+
+        <label class="consent-check">
+          <input type="checkbox" id="surveyConsent" required />
+          <span>I voluntarily agree to submit this anonymous survey response for prototype research and improvement. I understand this is not a clinical assessment or an approved formal research study.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full">Submit Student Survey</button>
+        <div id="surveyMessage" class="form-message" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">RESEARCH & ANALYTICS</span>
+      <h2>Student Research Dashboard</h2>
+      <p>Explore aggregated patterns from submitted prototype survey responses.</p>
+    </div>
+
+    <div class="dashboard-toolbar">
+      <div>
+        <span class="demo-badge">Local Prototype Data</span>
+        <p class="muted">Responses submitted in this browser only. Not a multi-user online database.</p>
+      </div>
+      <div class="toolbar-buttons">
+        <button id="exportData" class="btn btn-outline">Export CSV</button>
+        <button id="refreshDashboard" class="btn btn-primary">Refresh Dashboard</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <article class="kpi-card"><span>Total Responses</span><strong id="kpiTotal">0</strong><small>Survey submissions</small></article>
+      <article class="kpi-card"><span>Budget Challenges</span><strong id="kpiBudget">--</strong><small>Sometimes / rarely / never sufficient</small></article>
+      <article class="kpi-card"><span>Meal Skipping</span><strong id="kpiSkipping">--</strong><small>Cost or food access related</small></article>
+      <article class="kpi-card"><span>Availability Difficulty</span><strong id="kpiAvailability">--</strong><small>Difficult or very difficult</small></article>
+    </div>
+
+    <div id="emptyDashboard" class="empty-state">
+      <div class="empty-icon">📊</div>
+      <h3>Waiting for student responses</h3>
+      <p>Submit a survey response to see prototype analytics here. These figures will be generated from actual saved survey responses, not invented statistics.</p>
+      <a href="#survey" class="btn btn-primary">Complete Survey</a>
+    </div>
+
+    <div id="dashboardCharts" class="charts-grid hidden">
+      <article class="chart-card">
+        <h3>Food Budget Sufficiency</h3>
+        <p class="muted">How students report their budget meeting food needs</p>
+        <div id="budgetChart" class="bar-chart"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Meal Skipping Frequency</h3>
+        <p class="muted">Skipping meals due to cost or lack of food</p>
+        <div id="skippingChart" class="bar-chart"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Healthy Food Availability</h3>
+        <p class="muted">Reported access to affordable healthy food</p>
+        <div id="availabilityChart" class="bar-chart"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Common Food Access Barriers</h3>
+        <p class="muted">Barriers selected by survey participants</p>
+        <div id="barriersChart" class="bar-chart"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Foods Difficult to Afford</h3>
+        <p class="muted">Food groups reported by participants</p>
+        <div id="foodGroupsChart" class="bar-chart"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Food-Related Wellbeing</h3>
+        <p class="muted">Self-reported impact on energy or general wellbeing</p>
+        <div id="wellbeingChart" class="bar-chart"></div>
+      </article>
+    </div>
+
+    <article class="chart-card feedback-insights">
+      <h3>Student Suggestions & Feedback</h3>
+      <p class="muted">Anonymous feedback stored in this browser</p>
+      <div id="feedbackSummary" class="feedback-list">
+        <p>No feedback submissions yet.</p>
+      </div>
+    </article>
+
+    <div class="privacy-box dashboard-privacy">
+      <strong>Research data notice</strong>
+      <p>This dashboard is a local prototype demonstration. Responses are stored in this browser's local storage and can be viewed by anyone using this browser profile. It does not provide server security, user authentication, encrypted research storage, or a shared database. Do not collect sensitive or identifiable student information using this version.</p>
+    </div>
+  </section>
+
+  <section id="feedback" class="section section-soft">
+    <div class="section-heading">
+      <span class="eyebrow">HELP US IMPROVE</span>
+      <h2>Student Feedback</h2>
+      <p>Test a feature and share what worked or what needs improvement.</p>
+    </div>
+    <form id="feedbackForm" class="feedback-form">
+      <div class="field">
+        <label for="feedbackFeature">Which feature did you try?</label>
+        <select id="feedbackFeature" required>
+          <option value="">Select feature</option>
+          <option>Budget Meal Planner</option>
+          <option>Food Database</option>
+          <option>Nutrition AI Assistant</option>
+          <option>Student Survey</option>
+          <option>Research Dashboard</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="feedbackRating">How useful was it?</label>
+        <select id="feedbackRating" required>
+          <option value="">Select rating</option>
+          <option value="1">1 - Not useful</option>
+          <option value="2">2 - Slightly useful</option>
+          <option value="3">3 - Moderately useful</option>
+          <option value="4">4 - Very useful</option>
+          <option value="5">5 - Extremely useful</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="feedbackBudget">Did the suggestions match your budget and food availability?</label>
+        <select id="feedbackBudget" required>
+          <option value="">Select</option>
+          <option>Yes</option>
+          <option>Partially</option>
+          <option>No</option>
+          <option>Not applicable</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="feedbackText">What should we improve?</label>
+        <textarea id="feedbackText" rows="4" maxlength="700" placeholder="Share suggestions or report confusing / incorrect information..." required></textarea>
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" id="feedbackConsent" required />
+        <span>I agree to submit this feedback anonymously for prototype improvement.</span>
+      </label>
+      <button type="submit" class="btn btn-primary">Submit Feedback</button>
+      <div id="feedbackMessage" class="form-message" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="researchVision" class="section research-section">
+    <div class="section-heading">
+      <span class="eyebrow">RESEARCH VISION</span>
+      <h2>From Student Challenges to Better Nutrition Support</h2>
+      <p>NutriAccess AI aims to explore how digital tools may support affordable and reliable nutrition choices.</p>
+    </div>
+    <div class="research-grid">
+      <article class="feature-card"><div class="feature-icon">📈</div><h3>Understand Barriers</h3><p>Explore reported affordability, availability, and student food access challenges.</p></article>
+      <article class="feature-card"><div class="feature-icon">🥦</div><h3>Improve Recommendations</h3><p>Develop practical food options that consider budget, preferences, and local availability.</p></article>
+      <article class="feature-card"><div class="feature-icon">🔍</div><h3>Evaluate Reliability</h3><p>Assess whether recommendations are understandable, feasible, and supported by reliable information.</p></article>
+      <article class="feature-card"><div class="feature-icon">🤝</div><h3>Support Food Access</h3><p>Explore ways to connect students with relevant food assistance and community resources.</p></article>
+    </div>
+    <div class="research-question">
+      <span class="eyebrow">PROPOSED RESEARCH QUESTION</span>
+      <h3>Can an AI-assisted nutrition support system improve the affordability, nutritional quality, and reliability of food recommendations for food-insecure college students?</h3>
+    </div>
+    <p class="disclaimer centered">NutriAccess AI is an independent research prototype. It is not an official university project, a validated nutrition intervention, or a clinical service. Formal research involving participants requires appropriate ethics review and approval.</p>
+  </section>
+</main>
+
+<footer>
+  <a href="#home" class="logo"><span class="logo-icon">N</span> NutriAccess <span class="ai">AI</span></a>
+  <p>Student Nutrition • Food Affordability • Research Prototype</p>
+  <p class="footer-small">Educational prototype. Not medical advice. Demo food prices and nutrition values are approximate.</p>
+</footer>
+
+<!-- Supabase JavaScript SDK: pehle load hoga -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Website JavaScript: sirf ek baar -->
+<script src="script.js"></script>
+
+</body>
+</html>
